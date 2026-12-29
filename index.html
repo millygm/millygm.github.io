@@ -140,6 +140,11 @@ html{scroll-behavior:smooth;background:#fbfaf8}
 .tb.on{opacity:1;visibility:visible;transition:opacity .35s ease}
 .ar .end{text-align:center;margin-top:12vh;font:12px/1 var(--t);letter-spacing:.14em;text-transform:uppercase}
 .ar .end a{display:inline-block;padding:12px}
+.ar .dt{text-align:center;margin-top:9vh;font:italic 14px/1 var(--s)}
+/* the section you are in carries the parentheses */
+.tb .lk::before,.tb .lk::after{position:absolute;top:50%;transform:translateY(-54%);font:1.02cqw/1 "Neue Montreal",sans-serif;color:#111;opacity:0;transition:opacity .25s ease}
+.tb .lk::before{content:"(";right:100%;margin-right:.04em}.tb .lk::after{content:")";left:100%;margin-left:.04em}
+.tb .lk.here::before,.tb .lk.here::after{opacity:1}.tb .tV .lk::before,.tb .tV .lk::after{font-size:3.3cqw}
 /* contact: a sheet over the moving photos */
 .pg.ct{inset:auto 0 0 0;max-height:88%;opacity:1;transform:translateY(102%);transition:transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s linear .6s}
 .pg.ct.on{transform:none;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
@@ -212,7 +217,7 @@ div.rw{cursor:default}
   <div class="g gA" id="gA"></div>
   <div class="g gD" id="gD">
 <div class="dH">
-<a class="sc" href="#about" aria-label="Scroll to profile">(Scroll)</a>
+<a class="sc" href="#about" aria-label="More: go to profile">(More)</a>
 <svg class="lg" viewBox="29.61 21.67 63.94 9.80" style="left:2.0565cqw;width:4.4401cqw;top:1.5051cqw;"><g>
           <path d="M30.613,22.821h2.981c1.376,0,2.436.608,2.436,2.184s-1.06,2.184-2.436,2.184h-2.036v3.139h-.945v-7.506ZM31.558,26.349h2.142c.935,0,1.386-.431,1.386-1.344s-.451-1.344-1.386-1.344h-2.142v2.688Z" fill="#fff" />
           <path d="M37.396,26.569c0-2.258,1.47-3.896,3.674-3.896s3.675,1.638,3.675,3.896-1.47,3.904-3.675,3.904-3.674-1.647-3.674-3.904ZM43.8,26.569c0-1.617-.84-3.056-2.73-3.056s-2.729,1.438-2.729,3.056.84,3.064,2.729,3.064,2.73-1.448,2.73-3.064Z" fill="#fff" />
@@ -587,7 +592,7 @@ div.rw{cursor:default}
         <path d="M344.915,447.27v2.493h-.56v-2.354c0-.462-.092-.826-.651-.826s-.911.399-.911.952v2.228h-.56v-2.354c0-.462-.092-.826-.651-.826s-.911.399-.911.952v2.228h-.561v-3.572h.561v.428h.015c.188-.252.497-.525,1.036-.525.512,0,.806.217.952.616h.015c.245-.336.616-.616,1.155-.616.722,0,1.071.427,1.071,1.177Z" fill="#fff" />
       </g>
       </svg><a href="tel:+5491124764123" style="position:absolute;left:0;right:0;top:0%;height:50%"></a><a href="mailto:milly@gomezpaz.com" style="position:absolute;left:0;right:0;top:50%;height:50%"></a></div>
-<a class="sc" href="#about" aria-label="Scroll to profile">(Scroll)</a>
+<a class="sc" href="#about" aria-label="More: go to profile">(More)</a>
 </div>
 </div>
   <div class="g gA1" id="gA1"></div>
@@ -624,7 +629,7 @@ div.rw{cursor:default}
 <li><button class="rw" aria-expanded="false" data-n="fer1"><span class="cl">Ferragamo</span><span class="ev">After-Show Dinners, FW24 &amp; FW25</span><span class="yr">2024, 2025</span><span class="pl">Milan</span><span class="ro">Art Direction</span></button><div class="im"><div><img data-src="img/work/fer1.webp" width="1800" height="1125" alt="Ferragamo, After-Show Dinners, FW24 &amp; FW25"><img data-src="img/work/fer2.webp" width="959" height="639" alt="Ferragamo, After-Show Dinners, FW24 &amp; FW25"></div></div></li>
 <li><button class="rw" aria-expanded="false" data-n="die1"><span class="cl">Diesel</span><span class="ev">Fashion Shows</span><span class="yr">2025, 2026</span><span class="pl">Milan</span><span class="ro">Production, Show Direction</span></button><div class="im"><div><img data-src="img/work/die1.webp" width="1170" height="2532" alt="Diesel, Fashion Shows"><img data-src="img/work/die2.webp" width="1170" height="2532" alt="Diesel, Fashion Shows"></div></div></li>
 <li><button class="rw" aria-expanded="false" data-n="cav"><span class="cl">Roberto Cavalli</span><span class="ev">SS26 Fashion Show</span><span class="yr">2025</span><span class="pl">Milan</span><span class="ro">Show Production, Invitation Video</span></button><div class="im"><div><img data-src="img/work/cav.webp" width="1800" height="1125" alt="Roberto Cavalli, SS26 Fashion Show"></div></div></li>
-</ol><p class="end"><a href="#contact">Contact</a></p></div></section>
+</ol><p class="end"><a href="#contact">Contact</a></p><p class="dt">(2026)</p></div></section>
 <div class="pv" id="pv" aria-hidden="true"><img alt=""></div>
 
 <div class="scr" id="scr"></div>
@@ -833,13 +838,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape')sheet(false)});
 const fold=$('fold'),veil=$('veil'),sm=x=>x*x*(3-2*x),cl=x=>Math.min(1,Math.max(0,x));
 function diss(){const h=vp.clientHeight,t=cl(scrollY/(h*.85)),p=sm(cl(t/.75)),q=sm(cl((t-.5)/.5));
   fold.style.setProperty('--p',p);fold.style.setProperty('--q',q);veil.style.setProperty('--b',t>=1?0:Math.round(18*p));
-  fold.classList.toggle('in',t>.6);tb.classList.toggle('on',t>.6);playing=t<.9}
-addEventListener('scroll',diss,{passive:true});addEventListener('resize',diss);diss();
-/* same buttons as the landing */
+  fold.classList.toggle('in',t>.6);tb.classList.toggle('on',t>.6);playing=t<.9;
+  const ar=document.querySelector('.ar').getBoundingClientRect().top<h*.5,w=t<=.6?'':ar?'#archive':'#about';
+  tb.querySelectorAll('.lk').forEach(a=>{const on=a.getAttribute('href')===w;a.classList.toggle('here',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}
+addEventListener('scroll',diss,{passive:true});addEventListener('resize',diss);/* same buttons as the landing */
 ['dH','dV'].forEach((c,i)=>{const d=document.createElement('div');d.className=i?'tV':'tH';const src=document.querySelector('#gD .'+c);
   const a=document.createElement('a');a.href='#top';a.setAttribute('aria-label','Portfolio');
   const first=[...src.querySelectorAll(':scope>svg.lg')].find(x=>/top:\s*[\d.]+cqw/.test(x.getAttribute('style')));
   const sv=first.cloneNode(true),vb=sv.viewBox.baseVal;a.className='lk';a.style.cssText=sv.getAttribute('style')+';aspect-ratio:'+vb.width+'/'+vb.height;sv.removeAttribute('style');a.appendChild(sv);d.appendChild(a);src.querySelectorAll('a.lk[href^="#"]:not(.dnA)').forEach(x=>{const y=x.cloneNode(true);y.setAttribute('aria-label',x.getAttribute('href').slice(1));d.appendChild(y)});tb.appendChild(d)});
+diss();
 const rows=[...document.querySelectorAll('.ar button.rw')];
 rows.forEach(b=>{b.addEventListener('click',()=>{b.nextElementSibling.querySelectorAll('img[data-src]').forEach(fetchImg);const o=b.getAttribute('aria-expanded')==='true';
     rows.forEach(r=>{r.setAttribute('aria-expanded',r===b&&!o);r.parentNode.classList.toggle('op',r===b&&!o)});pv.classList.remove('on')});
